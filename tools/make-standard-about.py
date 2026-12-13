@@ -217,7 +217,7 @@ def about_body(lang):
         (t('Sep 2026', '2026 年 9 月'), t('CGBB announced in Geneva, during the WTO Public Forum.', '品信会在日内瓦世贸组织公共论坛期间宣布成立。'), 'done'),
         (t('Nov 2026', '2026 年 11 月'), t('Website Trust Credential and member badge launched. The registry opens to AI agents.', '推出网站信任凭证及会员徽章；登记册向 AI 代理开放。'), 'done'),
         (t('Nov 2026', '2026 年 11 月'), t('First white paper published (From Credibility to Trust: Brands Going Global), with the first edition of the Brand Trust Baseline. Members’ self-test open.', '首份白皮书《出海企业品牌可信度白皮书》及品牌可信度基线评估第一版发布；会员自测开放。'), 'done'),
-        (t('End Nov 2026', '2026 年 11 月底'), t('White paper release event in Hong Kong. English edition of the white paper published.', '白皮书发布会在香港举行；白皮书英文版已发布。'), 'next'),
+        (t('Nov 2026', '2026 年 11 月'), t('White paper released with Yicai on 15 November. English edition of the white paper published.', '11 月 15 日与第一财经联合发布白皮书；白皮书英文版已发布。'), 'done'),
         (t('After the trial period', '试行期之后'), t('Advanced Membership opens: third-party assessment and diagnosis, then Plus, after independent expert review of the first edition.', '进阶会籍开放：在第一版经独立专家评审之后，开始第三方测评与诊断，其后推出 Plus。'), 'plan'),
         ('2027', t('Yearly update of the Baseline; results compared across brands once enough assessed data exists.', '基线评估年度更新；待积累足够的测评数据后，再进行跨品牌比较。'), 'plan'),
     ]
@@ -237,7 +237,7 @@ def about_body(lang):
 <section class="sd-sec" id="work"><h2>{t('What CGBB does', '品信会做什么')}</h2><div class="sd-grid c4">
 <div><h3>{t('The standard', '标准')}</h3><p>{t('The CGBB Brand Trust Baseline defines how a brand’s trust is assessed: five sections, 15 indicators and fixed scoring rules. The full text is public.', '品牌可信度基线评估界定了如何评估一个品牌的信任：五个部分、15 项指标及固定的计分规则。全文公开。')}</p><a class="more" href="{P}/standard/">{t('Read the standard →', '阅读标准 →')}</a></div>
 <div><h3>{t('The registry', '登记册')}</h3><p>{t('The official record of CGBB members and their status. Anyone can check a company’s website, free and without an account. AI agents can check it too.', '品信会会员及其状态的官方记录。任何人都可免费核实一家企业的官网，无需注册；AI 代理同样可以核实。')}</p><a class="more" href="{P}/verify/">{t('Verify a company →', '核实企业 →')}</a></div>
-<div><h3>{t('Research', '研究')}</h3><p>{t('Whitepapers, books and papers on how trust is built and measured, written with universities and media partners. The first whitepaper is released in Hong Kong at the end of November 2026.', '与高校及媒体伙伴合作，就信任如何建立与衡量撰写白皮书、著作和论文。首份白皮书将于 2026 年 11 月底在香港发布。')}</p><a class="more" href="{P}/#publications">{t('Publications →', '出版物 →')}</a></div>
+<div><h3>{t('Research', '研究')}</h3><p>{t('Whitepapers, books and papers on how trust is built and measured, written with universities and media partners. The first white paper was released with Yicai in November 2026.', '与高校及媒体伙伴合作，就信任如何建立与衡量撰写白皮书、著作和论文。首份白皮书已于 2026 年 11 月与第一财经联合发布。')}</p><a class="more" href="{P}/#publications">{t('Publications →', '出版物 →')}</a></div>
 <div><h3>{t('Membership', '会籍')}</h3><p>{t('Open to any company, brand or organisation. Basic Membership is free and includes the Website Trust Credential, the member badge and the Baseline self-test.', '向所有企业、品牌及机构开放。基本会籍免费，包含网站信任凭证、会员徽章及基线自测。')}</p><a class="more" href="{P}/apply/">{t('Apply for membership →', '申请会籍 →')}</a></div>
 </div></section>
 <section class="sd-sec" id="why"><h2>{t('Why trust, and why now', '为什么是信任，为什么是现在')}</h2>

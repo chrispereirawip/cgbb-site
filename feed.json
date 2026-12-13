@@ -164,18 +164,18 @@
   {
    "id": "e-c6d5fbeaff",
    "type": "event",
-   "start": "2026-11",
+   "start": "2026-11-15",
    "en": {
-    "title": "CGBB Whitepaper Release",
-    "text": "The Council presents its first whitepaper, setting out the academic foundations for assessing and rating trust in business. Date, venue and registration details will follow.",
-    "url": "",
-    "label": "Nov 2026 · Hong Kong · CGBB"
+    "title": "CGBB white paper released with Yicai",
+    "text": "CGBB released its first white paper, From Credibility to Trust: Brands Going Global, with Yicai, its founding strategic partner. In a closed-door discussion that day, Chris Pereira (Founding Chairman, CGBB), Prof. Xiao Wang (chief advisor to the white paper), Yang Yudong (Editor-in-Chief, Yicai) and Bruce Zou (senior researcher, the Wharton School) discussed its findings.",
+    "url": "https://www.yicaiglobal.com/news/chinese-firms-should-first-focus-on-brand-credibility-when-going-global-cgbb-white-paper-shows",
+    "label": "15 Nov 2026 · CGBB × Yicai"
    },
    "zh": {
-    "title": "品信會白皮書發佈會",
-    "text": "品信會將發佈首份白皮書，闡述評估與評級商業信任的學術基礎。具體日期、場地及報名詳情稍後公佈。",
-    "url": "",
-    "label": "2026年11月 · 香港 · 品信會"
+    "title": "品信會聯同第一財經發佈首份白皮書",
+    "text": "品信會聯同創始戰略合作夥伴第一財經，發佈首份白皮書《出海企業品牌可信度白皮書》。當日舉行閉門研討，品信會創始會長彭家榮、白皮書首席顧問汪瀟教授、第一財經總編輯楊宇東及沃頓商學院高級研究員 Bruce Zou 就白皮書的研究結果展開討論。",
+    "url": "https://www.yicaiglobal.com/news/chinese-firms-should-first-focus-on-brand-credibility-when-going-global-cgbb-white-paper-shows",
+    "label": "2026年11月15日 · 品信會 × 第一財經"
    }
   },
   {
@@ -227,6 +227,55 @@
     "text": "為出海中國企業舉辦的系列活動。",
     "url": "",
     "label": "2026年11月–12月 · 香港 · 深圳 · 阿布扎比 · 倫敦 · 迪拜 · 上海 · 第一財經 · 創始戰略合作夥伴"
+   }
+  },
+  {
+   "id": "n-yicai-wp-20261117",
+   "type": "news",
+   "en": {
+    "title": "Chinese Brands Must Build Credibility Before Trust Overseas, Council for Global Brand Building Says",
+    "text": "Yicai Global reports on CGBB’s first white paper, released on 15 November 2026, and on the closed-door discussion held that day.",
+    "url": "https://www.yicaiglobal.com/news/chinese-firms-should-first-focus-on-brand-credibility-when-going-global-cgbb-white-paper-shows",
+    "label": "Yicai Global · 17 Nov 2026"
+   },
+   "zh": {
+    "title": "品信會：中國品牌出海，先建立可信度，再贏得信任",
+    "text": "第一財經報道品信會於11月15日發佈的首份白皮書，以及當日舉行的閉門研討。（英文報道）",
+    "url": "https://www.yicaiglobal.com/news/chinese-firms-should-first-focus-on-brand-credibility-when-going-global-cgbb-white-paper-shows",
+    "label": "第一財經 Yicai Global · 2026年11月17日"
+   }
+  },
+  {
+   "id": "p-cbnri-globalisation-2026",
+   "type": "publication",
+   "en": {
+    "title": "《跨越山海｜2026 中国企业全球化报告》 (Crossing Mountains and Seas: 2026 report on the globalisation of Chinese companies)",
+    "text": "By the CBN Research Institute with Deloitte China. Released by Jian Yu, Executive Dean of the CBN Research Institute and member of the CGBB Expert Committee, and Deloitte China’s Chen Lan at the China International Import Expo in Shanghai on 7 November 2026.",
+    "url": "https://www.yicai.com/news/103432075.html",
+    "label": "Report · Nov 2026"
+   },
+   "zh": {
+    "title": "《跨越山海｜2026 中國企業全球化報告》",
+    "text": "第一財經研究院與德勤中國合作撰寫。2026年11月7日，品信會專家委員、第一財經研究院執行院長于艦與德勤中國經濟與產業研究院院長陳嵐在上海進博會上聯合發佈。",
+    "url": "https://www.yicai.com/news/103432075.html",
+    "label": "研究報告 · 2026年11月"
+   }
+  },
+  {
+   "id": "e-yicai-capital-20261217",
+   "type": "event",
+   "start": "2026-12-17",
+   "en": {
+    "title": "2026 Yicai Capital Annual Conference",
+    "text": "Yicai’s annual capital markets conference, 13:00–18:00 at the Shanghai International Convention Center. Entry is by invitation and review, with limited seats.",
+    "url": "https://www.yicai.com/news/103473347.html",
+    "label": "17 Dec 2026 · Shanghai · Yicai · Founding strategic partner"
+   },
+   "zh": {
+    "title": "2026第一財經資本年會",
+    "text": "第一財經年度資本市場大會，13:00–18:00 於上海國際會議中心舉行。定向邀約及審核制入場，席位有限。",
+    "url": "https://www.yicai.com/news/103473347.html",
+    "label": "2026年12月17日 · 上海 · 第一財經 · 創始戰略合作夥伴"
    }
   }
  ]
