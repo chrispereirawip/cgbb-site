@@ -41,6 +41,8 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     // individuals: free membership only (no Advanced), and the newsletter is part of the membership (ticked, can be unticked)
     var pl = form.querySelector('.q-plan'), fr = form.querySelector('[data-plan="free"]'), nl = form.querySelector('[name="Email Updates"]'), nn = form.querySelector('[data-nlind]');
     if (pl) pl.classList.toggle('ind-hide', ind);
+    // public member directory: organisations only (Chris, 22 Dec 2026)
+    var dq = form.querySelector('.q-dir'); if (dq) { dq.classList.toggle('ind-hide', ind); var dc = dq.querySelector('input'); if (dc && ind) dc.checked = false; }
     if (ind && fr && !fr.checked) { fr.checked = true; fr.dispatchEvent(new Event('change', {bubbles:true})); }
     if (nn) nn.hidden = !ind;
     if (nl && ind && !nl.dataset.indSet) { nl.checked = true; nl.dataset.indSet = '1'; }
@@ -117,7 +119,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     if (!ACCESS_KEY) { fail.classList.add('on'); return; }
     submit.disabled = true; botFail.classList.remove('on');
     // 1) register the applicant as a member (Turnstile bot check), 2) send the application email to the Secretariat
-    fetch('https://api.cgbb.org/api/members/register', {method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: d['Email'], name: name, org: d['Organization Name'] || d['Current Organization'] || '', category: isOrg() ? 'Organizational' : 'Individual', lang: document.documentElement.lang, app: d, newsletter: !!(d['Email Updates'] && String(d['Email Updates']).length), ref: (function(){try{var r=(new URLSearchParams(location.search).get('ref')||'');if(r)sessionStorage.setItem('cgbb_ref',r);return r||sessionStorage.getItem('cgbb_ref')||''}catch(e){return ''}})(), turnstileToken: TS.token(form)})})
+    fetch('https://api.cgbb.org/api/members/register', {method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: d['Email'], name: name, org: d['Organization Name'] || d['Current Organization'] || '', category: isOrg() ? 'Organizational' : 'Individual', lang: document.documentElement.lang, app: d, newsletter: !!(d['Email Updates'] && String(d['Email Updates']).length), directory: isOrg() && !!(d['Public Directory'] && String(d['Public Directory']).length), ref: (function(){try{var r=(new URLSearchParams(location.search).get('ref')||'');if(r)sessionStorage.setItem('cgbb_ref',r);return r||sessionStorage.getItem('cgbb_ref')||''}catch(e){return ''}})(), turnstileToken: TS.token(form)})})
       .then(function(r){ return r.json(); }).catch(function(){ return {}; })
       .then(function(rj){
         TS.reset(form);
