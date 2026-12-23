@@ -106,6 +106,7 @@ function render(j){
  var nl=$('[data-nl]');if(nl)nl.checked=!!j.newsletter;
  var dw=$('[data-dirwrap]'),di=$('[data-dir]'),nh=$('[data-nlh]'),hasDir=typeof j.directory==='boolean';if(dw){dw.hidden=!hasDir;if(di)di.checked=!!j.directory;if(nh)nh.textContent=nh.getAttribute(hasDir?'data-h1':'data-h0')}
  var ac=document.querySelector('[data-acct]');if(ac){ac.innerHTML='<a class="btn btn-red" href="'+ac.getAttribute('data-href')+'">'+esc(ac.getAttribute('data-mine'))+'</a>'}
+ document.dispatchEvent(new CustomEvent('cgbb:member',{detail:m}));
  show('dash');window.scrollTo({top:0});
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
  upgPrefill();}
