@@ -36,7 +36,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
   function isOrg(){ var v = catVal(); return !v ? true : /Organizational|Corporate|Institutional/.test(v); }
   function syncCat(){ var ind = !isOrg();
     [].forEach.call(form.querySelectorAll('.q-cat .cat'), function(c){ var r = c.querySelector('input'); c.classList.toggle('on', !!(r && r.checked)); });
-    [['Job Title','ind-opt'],['Organization Name','ind-opt'],['Website','ind-hide']].forEach(function(p){ var el = form.querySelector('[name="'+p[0]+'"]'); if (!el) return; var q = el.closest('.q');
+    [['Organization Name','ind-opt'],['Website','ind-hide']].forEach(function(p){ var el = form.querySelector('[name="'+p[0]+'"]'); if (!el) return; var q = el.closest('.q');
       el.required = !ind; q.classList.toggle(p[1], ind); if (ind) { q.classList.remove('bad'); if (p[1]==='ind-hide') { el.value=''; el.setCustomValidity(''); } } });
     // individuals: free membership only (no Advanced), and the newsletter is part of the membership (ticked, can be unticked)
     var pl = form.querySelector('.q-plan'), fr = form.querySelector('[data-plan="free"]'), nl = form.querySelector('[name="Email Updates"]'), nn = form.querySelector('[data-nlind]');
@@ -162,3 +162,6 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
   })();
   syncOther(); syncCat(); show(0);
 })();
+
+// Homepage start box (23 Dec 2026): carry the website and work email into the form, then forget them.
+(function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(w&&v.w&&!w.value)w.value=v.w;if(e&&v.e&&!e.value)e.value=v.e;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!f.querySelector('[name="Membership Category"]:checked')){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();

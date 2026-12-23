@@ -11,6 +11,8 @@ var $=function(q){return document.querySelector(q)};
 fold([$('#baseline')],T.b);
 fold([$('#news')],T.n);
 fold([$('#leadership .orgs'),$('#leadership .ppl')],T.l);
+// blocks added with the 23 Dec 2026 layout carry their own row title
+[].slice.call(document.querySelectorAll('[data-mfold]')).forEach(function(e){fold([e],e.getAttribute('data-mfold'))});
 // a link or address that points inside a folded row opens it first
 function reveal(id,scroll){var el=id&&document.getElementById(id);if(!el)return;var d=el.closest('details.m-fold');if(d&&!d.open){d.open=true}if(d&&scroll)setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a)return;var h=a.getAttribute('href');var i=h.indexOf('#');if(i<0)return;var p=h.slice(0,i);if(p&&p!==location.pathname)return;reveal(h.slice(i+1),true)});

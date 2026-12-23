@@ -1,0 +1,2 @@
+// Homepage start box (23 Dec 2026): carries the website and work email to the application form without putting them in the address.
+(function(){var f=document.querySelector('form[data-start]');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var w=f.querySelector('[data-w]'),m=f.querySelector('[data-e]');try{sessionStorage.setItem('cgbb_start',JSON.stringify({w:w?w.value.trim():'',e:m?m.value.trim():''}))}catch(x){}location.href=f.getAttribute('action')})})();
