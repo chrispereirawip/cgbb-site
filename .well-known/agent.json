@@ -1,13 +1,13 @@
 {
   "name": "CGBB · Council for Global Brand Building",
-  "description": "Free Website Trust Credential (trust.json) for any brand's website: a free Website Trust Credential. Apply for free CGBB membership on behalf of a brand, get its signed CGBB Website Trust Credential (trust.json) so AI agents can verify the site belongs to a real, reviewed organisation, and verify any brand's CGBB record.",
+  "description": "Apply for free CGBB membership on behalf of a brand, get its signed CGBB Website Trust Credential (trust.json) so AI agents can verify the site belongs to a real, reviewed organisation, and verify any brand's CGBB record.",
   "url": "https://api.cgbb.org/mcp",
   "provider": {
     "organization": "Council for Global Brand Building",
     "url": "https://cgbb.org"
   },
   "version": "1.0.0",
-  "documentationUrl": "https://cgbb.org/ai-trust/",
+  "documentationUrl": "https://cgbb.org/membership/agents/",
   "capabilities": {
     "streaming": false
   },

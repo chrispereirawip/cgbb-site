@@ -6,7 +6,7 @@ var L=document.documentElement.lang||'en';
 var T={en:{b:'How the Brand Trust Baseline works',n:'News and events',l:'The council and founding institutions'},
 'zh-Hant':{b:'品牌可信度基線評估如何運作',n:'新聞與活動',l:'理事會及創始機構'},
 'zh-Hans':{b:'品牌可信度基线评估如何运作',n:'新闻与活动',l:'理事会及创始机构'}}[L]||{};
-function fold(els,title){els=els.filter(Boolean);if(!els.length||!title)return;var d=document.createElement('details');d.className='m-fold';var s=document.createElement('summary');s.textContent=title;d.appendChild(s);els[0].parentNode.insertBefore(d,els[0]);els.forEach(function(e){d.appendChild(e)})}
+function fold(els,title){els=els.filter(Boolean);if(!els.length||!title)return;var d=document.createElement('details');d.className='m-fold';var s=document.createElement('summary');var h=document.createElement('h2');h.textContent=title;h.style.cssText='font:inherit;margin:0;display:inline;letter-spacing:inherit;color:inherit';s.appendChild(h);d.appendChild(s);els[0].parentNode.insertBefore(d,els[0]);els.forEach(function(e){d.appendChild(e)})}
 var $=function(q){return document.querySelector(q)};
 fold([$('#baseline')],T.b);
 fold([$('#news')],T.n);

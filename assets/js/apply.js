@@ -45,6 +45,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     var dq = form.querySelector('.q-dir'); if (dq) { dq.classList.toggle('ind-hide', ind); var dc = dq.querySelector('input'); if (dc && ind) dc.checked = false; }
     if (ind && fr && !fr.checked) { fr.checked = true; fr.dispatchEvent(new Event('change', {bubbles:true})); }
     if (nn) nn.hidden = !ind;
+    [].forEach.call(document.querySelectorAll('[data-orgonly]'), function(x){ x.hidden = ind; });
     if (nl && ind && !nl.dataset.indSet) { nl.checked = true; nl.dataset.indSet = '1'; }
     if (nl && !ind) delete nl.dataset.indSet; }
   function active(){ return steps.filter(function(s){ var k=s.dataset.step; if(k==='individual') return !isOrg(); if(k==='organization') return isOrg(); return true; }); }
@@ -63,7 +64,11 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     form.querySelectorAll('[data-other-for]').forEach(function(box){ var sel=document.getElementById(box.dataset.otherFor); var on=/^Other/.test(sel.value); box.classList.toggle('on', on); box.querySelector('input').required = on; });
     form.querySelectorAll('[data-other-group]').forEach(function(box){ var g=document.getElementById(box.dataset.otherGroup); var on=[].some.call(g.querySelectorAll('input[type=checkbox]'), function(c){ return c.checked && /^Other/.test(c.value); }); box.classList.toggle('on', on); box.querySelector('input').required = on; });
   }
-  function fixUrl(el){ var v = el.value.trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); el.value = v; }
+  function fixUrl(el){ var v = el.value.trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); el.value = v;
+    // the website must look like one ("none", "没有" and company names are refused)
+    var h = ''; try { h = v ? new URL(v).hostname : ''; } catch(e){} var ok = !v || /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]+$/i.test(h);
+    var er = el.closest('.q') && el.closest('.q').querySelector('[data-urlerr]'); if (er) { if (!er.dataset.t) er.dataset.t = er.textContent; }
+    if (el.validationMessage && !er) return; if (er) { if (!ok) { el.setCustomValidity(er.dataset.urlerr); er.textContent = er.dataset.urlerr; } else if (el.validationMessage === er.dataset.urlerr) { el.setCustomValidity(''); er.textContent = er.dataset.t; } } }
   form.addEventListener('blur', function(e){ if (e.target.matches && e.target.matches('[data-url]')) fixUrl(e.target); }, true);
   function validStep(step){
     step.querySelectorAll('[data-url]').forEach(fixUrl);
@@ -140,7 +145,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     var codes = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
     var hans = /Hans/.test(document.documentElement.lang), enOnly = document.documentElement.lang === 'en';
     var fixed = hans ? { CN: ['China','中国'], HK: ['Hong Kong','香港'], MO: ['Macao','澳门'], TW: ['Taiwan','台湾'] } : { CN: ['China','中國'], HK: ['Hong Kong','香港'], MO: ['Macao','澳門'], TW: ['Taiwan','臺灣'] };
-    var en = null, zh = null; try { en = new Intl.DisplayNames(['en'], {type:'region'}); zh = new Intl.DisplayNames([hans ? 'zh-Hans' : 'zh-Hant'], {type:'region'}); } catch(e){}
+    var en = null, zh = null; try { en = new Intl.DisplayNames(['en'], {type:'region'}); zh = new Intl.DisplayNames([hans ? 'zh-Hans' : 'zh-Hant-HK'], {type:'region'}); } catch(e){}
     var pinned = ['CN','HK','MO','TW'];
     var list = codes.filter(function(c){ return pinned.indexOf(c) < 0; }).map(function(c){ var n = fixed[c] || [en ? en.of(c) : c, zh ? zh.of(c) : '']; return n[1] && n[1] !== n[0] ? n[0] + ' / ' + n[1] : n[0]; });
     list.sort(function(a,b){ return a.localeCompare(b, 'en'); });
@@ -165,3 +170,6 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
 
 // Homepage start box (23 Dec 2026): carry the website and work email into the form, then forget them.
 (function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(w&&v.w&&!w.value)w.value=v.w;if(e&&v.e&&!e.value)e.value=v.e;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!f.querySelector('[name="Membership Category"]:checked')){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();
+
+// /apply/?as=individual (home page link) opens the form for a person
+(function(){if(!/[?&]as=individual/.test(location.search))return;var r=document.querySelector('form.app [data-cat="ind"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}})();
