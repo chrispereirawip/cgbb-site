@@ -191,3 +191,42 @@ footer{padding:28px 0 18px!important}
 main:focus{outline:none}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #A40706!important;outline-offset:2px}
 footer a:focus-visible,.btn-red:focus-visible,.member a:focus-visible,.m-bar a:focus-visible{outline-color:#fff!important;box-shadow:0 0 0 5px #A40706}
+
+/* ---- 24 Dec: LinkedIn follow button in its own footer row (Weijing) ---- */
+.foot-li{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:7px 14px 7px 8px;border:1px solid rgba(255,255,255,.35);border-radius:8px;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none}
+.foot-li:hover{background:rgba(255,255,255,.1);border-color:#fff}.foot-li svg{flex:none;display:block}
+
+/* ---- 24 Dec: white paper as its own full-width card above the two books; full edition is the main button (Weijing) ---- */
+.wpf{display:flex;gap:28px;align-items:flex-start;border:1px solid #e3ded6;border-top:3px solid var(--red,#A40706);background:#fff;padding:24px 28px;margin:0 0 34px}
+.wpf>img{width:150px;height:auto;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.14);border:1px solid #e4e4e4}
+.wpf>div{flex:1;min-width:0}.wpf .title{margin-top:6px;font-size:22px;line-height:1.3;font-weight:500}.wpf .meta{margin-top:10px;font-size:14.5px;line-height:1.6;color:var(--grey,#555);max-width:720px}
+.wpd-row{gap:14px!important;margin-top:18px!important;max-width:620px}.wpd-row .btn{flex:1 1 240px;justify-content:center;text-align:center;min-height:44px!important}
+@media (min-width:761px){.pubs2 .pg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){.wpf{flex-direction:column;gap:14px;padding:16px;margin-bottom:22px}.wpf>img{width:96px}.wpf .title{font-size:18px}.wpd-row .btn{flex:1 1 100%}}
+
+/* ---- 24 Dec: Experts and Newsroom pages, compact homepage previews, address in the footer (Weijing) ---- */
+.foot-soc{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:rgba(255,255,255,.8)}
+.foot-li{margin-top:0;background:#0A66C2;border-color:#0A66C2}.foot-li:hover{background:#084f97;border-color:#084f97}
+#media .foot-li{margin-top:0}#media .wrap{display:flow-root}#coverage{margin-top:32px!important}
+.xp-hero{padding-bottom:0!important}.xp-hero+.section{padding-top:26px!important}.nr+#news-events{padding:32px 0!important}#news-events .ne-wrap{margin-top:0!important;padding-top:0!important}.wpd-row{max-width:760px!important}
+.xp-hero h1{font-size:34px;line-height:1.2;font-weight:500;margin:6px 0 0}.xp-hero .ldp{max-width:720px;margin:10px 0 0;font-size:16.5px;line-height:1.6}
+.xh{font-size:23px!important;line-height:1.3;font-weight:500;margin:0 0 4px!important}.xs{margin:0 0 18px;font-size:15px;line-height:1.6;color:#555;max-width:720px}
+.xg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.xc{border:1px solid #e3e3e3;background:#fff;padding:18px;height:100%;box-sizing:border-box}
+.xc>img{width:100%;max-width:176px;height:auto;aspect-ratio:1;object-fit:cover;display:block;filter:none}
+.xc .nm{margin-top:12px;font-size:17px;line-height:1.35;font-weight:500}.xc .alt{margin-left:7px;font-size:14px;font-weight:400;color:#666}
+.xc .role{margin-top:4px;font-size:13px;color:#A40706}.xc .aff{margin-top:4px;font-size:14px;line-height:1.5;color:#444}
+.xd{margin-top:10px}.xd summary{cursor:pointer;color:#A40706;font-size:14px;list-style:none}.xd summary::-webkit-details-marker{display:none}.xd summary:after{content:" +"}.xd[open] summary:after{content:" −"}
+.xc:has(.xd[open]){grid-column:1/-1;display:flex;gap:24px}.xc:has(.xd[open])>img{width:176px;flex:none;align-self:flex-start}.xc:has(.xd[open]) .xt{flex:1;min-width:0}
+.xprev{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;margin:18px 0 14px}
+.xprev a{color:inherit;text-decoration:none;text-align:center;font-size:13px;line-height:1.35}.xprev img{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 8px}
+.xprev b{display:block;font-weight:500;font-size:14.5px}.xprev a:hover b{color:#A40706}.xprev span{color:#666}
+.nrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px}.nrg .post{border:1px solid #e3e3e3;background:#fff;padding:16px 18px!important}
+.nrg .post .title{font-size:17px!important;line-height:1.4;margin:6px 0!important}.nrg .post p{font-size:14px;margin:0}
+.xd .mp{border:0!important;margin:8px 0 0!important;padding:0!important}.xd .mp ul{margin:0!important}
+html body main .xp-hero{padding-bottom:6px!important}html body main .nr+#news-events{padding:32px 0!important}html body main #news-events .ne-wrap,html body main #news-events .ne-g,html body main #news-events .ne-e{margin:0!important;padding:0!important;border:0!important}
+/* eight menu items need about 1,120px: below that the menu button is used, as on phones */
+@media (min-width:761px) and (max-width:1160px){header nav>.navlink,header nav>.lang{display:none!important}header .mbtn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:38px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}header .mbtn svg{width:24px;height:24px}header .mpanel.on{display:block!important;border-top:1px solid #e4e4e4;padding-top:6px;padding-bottom:14px}header .mpanel a.navlink{display:block;padding:12px 0;font-size:16px;border-bottom:1px solid #e4e4e4}header .mpanel .lang{padding-top:8px}}
+.qline{padding:18px 0!important;border:0!important}
+@media (max-width:1000px){.xg{grid-template-columns:repeat(3,minmax(0,1fr))}.xprev{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.xp-hero h1{font-size:26px}.xg{grid-template-columns:1fr;gap:10px}.xc,.xc:has(.xd[open]){display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px}.xc>img,.xc:has(.xd[open])>img{width:84px}.xc .nm{margin-top:0}.nrg{grid-template-columns:1fr;gap:10px}.xprev{gap:14px 8px}.xprev img{width:60px;height:60px}.xprev a{font-size:12px}.xprev b{font-size:13px}}

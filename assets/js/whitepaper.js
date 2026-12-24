@@ -11,9 +11,10 @@
   }[lang];
   function el(tag, attrs, txt) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; return e; }
   var row = el('div', { 'class': 'wpd-row' });
-  var pre = el('a', { 'class': 'btn btn-red', href: API + '/whitepaper/preview?lang=' + ED, title: T.preT }, T.pre);
-  var full = el('a', { 'class': 'btn btn-line', href: T.apply, title: T.joinT }, T.join);
-  row.appendChild(pre); row.appendChild(full);
+  // The full edition is the main action (red, first); the preview is the secondary one (Weijing, 24 Dec 2026).
+  var pre = el('a', { 'class': 'btn btn-line', href: API + '/whitepaper/preview?lang=' + ED, title: T.preT }, T.pre);
+  var full = el('a', { 'class': 'btn btn-red', href: T.apply, title: T.joinT }, T.join);
+  row.appendChild(full); row.appendChild(pre);
   var note = el('p', { 'class': 'wpd-note' }, T.joinT);
   // the other language edition, as plain links under the buttons
   var alt = el('p', { 'class': 'wpd-note wpd-alt' }, T.alt + ' ');
@@ -25,7 +26,7 @@
     if (!a || !a.whitepaper) return;
     var w = a.whitepaper, can = ED === 'en' ? w.canDownloadEn : w.canDownload, canO = OTHER === 'en' ? w.canDownloadEn : w.canDownload;
     if (can) { full.href = API + '/api/account/whitepaper?lang=' + ED; full.textContent = T.full; full.title = T.fullT; note.textContent = T.fullT; }
-    else if (a.membership && a.membership.status === 'pending') { full.textContent = T.pend; full.removeAttribute('href'); full.className = 'btn btn-line wpd-off'; }
+    else if (a.membership && a.membership.status === 'pending') { full.textContent = T.pend; full.removeAttribute('href'); full.className = 'btn btn-red wpd-off'; }
     if (canO) altFull.href = API + '/api/account/whitepaper?lang=' + OTHER;
   }).catch(function () {});
 })();
