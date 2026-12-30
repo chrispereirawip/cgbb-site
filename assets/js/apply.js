@@ -130,10 +130,12 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
         TS.reset(form);
         if (rj && rj.error === 'bot_check') { var e = new Error('bot'); e.bot = true; throw e; }
         if (rj && rj.error === 'domain_registered') { siteTaken(true); var t = new Error('taken'); t.taken = true; throw t; }
-        return fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload) });
+        // success only when the member record exists (30 Dec 2026): before, a failed registration still showed "submitted"
+        if (!rj || !rj.ok) throw new Error('register');
+        // copy of the application for the Secretariat's inbox; the record is already saved, so a failure here is not the applicant's problem
+        return fetch('https://api.web3forms.com/submit', { method:'POST', keepalive:true, headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload) }).catch(function(){});
       })
-      .then(function(r){ return r.json(); })
-      .then(function(j){ if (!j.success) throw new Error(j.message||'failed'); try{ localStorage.removeItem(KEY); }catch(e){}
+      .then(function(){ try{ localStorage.removeItem(KEY); }catch(e){}
         // Advanced membership is not open yet: the applicant joins the waiting list, no payment (Chris, 9 Nov 2026)
         if (/^Advanced/.test(d['Membership'] || '')) { done(PAY.wait); return; }
         done(''); })
@@ -157,7 +159,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
 })();
 
 // Homepage start box (23 Dec 2026): carry the website and work email into the form, then forget them.
-(function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(w&&v.w&&!w.value)w.value=v.w;if(e&&v.e&&!e.value)e.value=v.e;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!f.querySelector('[name="Membership Category"]:checked')){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();
+(function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(w&&v.w)w.value=v.w;if(e&&v.e)e.value=v.e;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!o.checked){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();
 
 // /apply/?as=individual (home page link) opens the form for a person
 (function(){if(!/[?&]as=individual/.test(location.search))return;var r=document.querySelector('form.app [data-cat="ind"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}})();
