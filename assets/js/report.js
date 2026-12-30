@@ -1,0 +1,6 @@
+// /where-are-you-from/ (Chris, 30 Dec 2026): the findings and the PDF live on api.cgbb.org and are served only after the release time
+// (5 January 2027, 1:00 pm in Las Vegas), so nothing has to be switched on by hand. This repository is public: never put the findings here.
+(function(){var b=document.getElementById('rp');if(!b)return;var w=b.querySelector('.rp-wait'),o=b.querySelector('.rp-open'),e=b.querySelector('.rp-err'),L=document.documentElement.lang,tries=0;
+function show(d){o.querySelector('h2').textContent=d.headline;var u=o.querySelector('ul');u.textContent='';d.items.forEach(function(x){var i=document.createElement('li');i.textContent=x;u.appendChild(i)});o.querySelector('.rp-note').textContent=d.note;o.querySelector('a.btn').href=d.pdf;w.hidden=true;e.hidden=true;o.hidden=false}
+function go(){fetch('https://api.cgbb.org/api/research/where-are-you-from?lang='+encodeURIComponent(L)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){e.hidden=true;if(d.released)return show(d);var ms=Date.parse(d.release_at)-Date.now();if(ms<864e5)setTimeout(go,Math.max(5000,Math.min(ms+1000,6e5)))}).catch(function(){if(Date.now()>=Date.parse('2027-01-05T21:00:00Z')){w.hidden=true;e.hidden=false}if(++tries<4)setTimeout(go,8000)})}
+go()})();

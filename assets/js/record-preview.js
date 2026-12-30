@@ -1,0 +1,6 @@
+// Homepage: while a visitor types their website, the card on the right shows what their own record will contain (30 Dec 2026).
+// Runs in the browser only: nothing is sent or looked up. Texts come from data-pv on the card.
+(function(){var w=document.querySelector('.hs [data-w]'),c=document.querySelector('.hv[data-pv]');if(!w||!c)return;var T=c.getAttribute('data-pv').split('|'),k=c.querySelector('.hv-k'),h=c.querySelector('h2'),p=h.nextElementSibling,H=[c.querySelector('form'),c.querySelector('.hv-f'),c.querySelector('.hv-more')],O=[k.textContent,h.textContent,p.textContent],v=document.createElement('div');v.className='pv';v.hidden=true;p.after(v);
+function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
+function draw(){var d=w.value.trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/[\/?#].*$/,''),on=/^[^\s@]+\.[^\s@.]{2,}$/.test(d);v.hidden=!on;H.forEach(function(e){if(e)e.style.display=on?'none':''});[k,h,p].forEach(function(e,i){e.textContent=on?T[i]:O[i]});if(!on)return;v.textContent='';v.appendChild(el('b',d));v.appendChild(el('em',T[3]));[4,5,6].forEach(function(i){var r=el('div','');r.appendChild(el('span',T[i]));r.appendChild(el('strong',T[7]));v.appendChild(r)})}
+w.addEventListener('input',draw);if(w.value)draw()})();
