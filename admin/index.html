@@ -55,6 +55,7 @@ header{border-bottom:1px solid var(--hair)}
 .card .meta a{color:var(--red)}
 .card .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .card .note{font-size:13px;color:var(--grey)}
+.card .acts .ig{border-color:#cfcfcf;color:var(--grey)}.decb{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px;max-width:640px}.decb label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.5;cursor:pointer}.decb label input[type=radio]{margin:4px 0 0;flex:none}.decb .dm{display:block}.decb .dm[hidden],.decb[hidden],.acts[hidden]{display:none!important}.decb .dm input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #bdbdbd;margin-top:5px}.derr{color:var(--red);font-size:14px;margin:6px 0 0}.derr:empty{display:none}
 .card.done{border-top-color:#1d6b3a;opacity:.75}
 details.app{margin-top:12px}
 details.app summary{cursor:pointer;color:var(--red);font-size:14px}
@@ -321,8 +322,8 @@ dl.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 <div data-main hidden>
 <div class="ad-top"><h1>Secretariat admin<small>秘書處管理後台</small></h1><div class="who" data-me></div></div>
 <div class="ualert" data-ualert role="alert" hidden></div>
-<div class="stats"><div role="button" tabindex="0" data-go="apps"><b data-s="pending">0</b><span>Applications to review · 待審批</span></div><div role="button" tabindex="0" data-go="members"><b data-s="active">0</b><span>Active members · 有效會員</span></div><div role="button" tabindex="0" data-go="ignored"><b data-s="ignored">0</b><span>Ignored · 已忽略</span></div><div role="button" tabindex="0" data-go="msgs"><b data-s="msgs">0</b><span>Unread messages · 未讀留言</span></div><div role="button" tabindex="0" data-go="@assess"><b data-s="assess">–</b><span>Assessments completed · 已完成評估</span></div><div role="button" tabindex="0" data-go="@badges" title="Confirmed member websites showing the live CGBB badge linked to their verification page, checked hourly"><b data-s="badges">–</b><span>Active badges · 有效徽章</span></div></div><div class="statx" data-statx hidden></div>
-<div class="tabs" role="tablist"><button type="button" data-t="apps">Applications 申請<span class="n" data-n="apps"></span></button><button type="button" data-t="members">Members 會員<span class="n" data-n="members"></span></button><button type="button" data-t="ignored">Ignored 已忽略<span class="n" data-n="ignored"></span></button><button type="button" data-t="msgs">Messages 留言<span class="n" data-n="msgs"></span></button><button type="button" data-t="nl">Newsletter 通訊<span class="n" data-n="nl"></span></button><button type="button" data-t="ev">Events 活動</button><button type="button" data-t="cert">Certificates 證書</button><button type="button" data-t="sess" data-sesstab hidden>Sessions 登入會話</button></div>
+<div class="stats"><div role="button" tabindex="0" data-go="apps"><b data-s="pending">0</b><span>Applications to review · 待審批</span></div><div role="button" tabindex="0" data-go="members"><b data-s="active">0</b><span>Active members · 有效會員</span></div><div role="button" tabindex="0" data-go="ignored"><b data-s="ignored">0</b><span>Not approved · 未批准</span></div><div role="button" tabindex="0" data-go="msgs"><b data-s="msgs">0</b><span>Unread messages · 未讀留言</span></div><div role="button" tabindex="0" data-go="@assess"><b data-s="assess">–</b><span>Assessments completed · 已完成評估</span></div><div role="button" tabindex="0" data-go="@badges" title="Confirmed member websites showing the live CGBB badge linked to their verification page, checked hourly"><b data-s="badges">–</b><span>Active badges · 有效徽章</span></div></div><div class="statx" data-statx hidden></div>
+<div class="tabs" role="tablist"><button type="button" data-t="apps">Applications 申請<span class="n" data-n="apps"></span></button><button type="button" data-t="members">Members 會員<span class="n" data-n="members"></span></button><button type="button" data-t="ignored">Not approved 未批准<span class="n" data-n="ignored"></span></button><button type="button" data-t="msgs">Messages 留言<span class="n" data-n="msgs"></span></button><button type="button" data-t="nl">Newsletter 通訊<span class="n" data-n="nl"></span></button><button type="button" data-t="ev">Events 活動</button><button type="button" data-t="cert">Certificates 證書</button><button type="button" data-t="sess" data-sesstab hidden>Sessions 登入會話</button></div>
 <div class="tools"><input type="search" data-q placeholder="Search name, organisation or email · 搜尋"><button type="button" class="btn btn-line" data-export>Export CSV 匯出</button><button type="button" class="btn btn-line" data-ratemissing hidden>Rate unrated members 為未評分會員評分</button></div>
 <div data-pane></div>
 </div>
@@ -331,6 +332,6 @@ dl.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 </main>
 <div class="toast" role="status"></div>
 <script src="/assets/js/baseline-admin.js?v=9b4a8d6b"></script>
-<script src="/assets/js/wp-admin.js?v=0ac82055" defer></script><script src="/assets/js/admin.js?v=17ba068e"></script>
+<script src="/assets/js/wp-admin.js?v=0ac82055" defer></script><script src="/assets/js/admin.js?v=cadd19a7"></script>
 </body>
 </html>
