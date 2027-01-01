@@ -303,3 +303,7 @@ h1.label{margin:0 0 6px;line-height:1.4}
 @media(max-width:760px){.air{grid-template-columns:1fr;gap:16px}.air-t thead{display:none}.air-t,.air-t tbody,.air-t tr,.air-t td{display:block}.air-t tr{padding:10px 0;border-bottom:1px solid var(--hair)}.air-t td{border:0;padding:2px 0}.air-t td:first-child{font-weight:500}.air-t td[data-l]:before{content:attr(data-l) ": ";color:#6B625B;font-size:13px}.air-t tr.us{background:var(--fill);padding:10px}.air-t tr.us td{background:none;padding-left:0}}
 .air>*{min-width:0}.air pre{max-width:100%}
 @media(max-width:760px){.air{display:block}.air figure{margin-top:14px}.air pre{white-space:pre-wrap;word-break:break-word;font-size:12px;padding:14px}}
+
+/* Line-diagram artwork replaces the paper-craft images (Chris, 2 Jan 2027) */
+.hv-art{object-position:50% 50%;border-bottom:1px solid var(--hair);background:#FAF8F5}
+.why-img{background:#FAF8F5}
