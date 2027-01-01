@@ -73,7 +73,7 @@ Rules: apply only for a brand you act for, using its own website domain; give th
 - [About CGBB](https://cgbb.org/about/): what CGBB is and does, the rules that keep its work impartial, its roadmap, and a form for partnerships and events, media enquiries, comments on the standard, reports about a badge or registry record, corrections and complaints ([繁中](https://cgbb.org/zh/about/) · [简体](https://cgbb.org/cn/about/))
 - [Council and Expert Committee](https://cgbb.org/experts/): the people who represent CGBB, with roles and published work ([繁中](https://cgbb.org/zh/experts/) · [简体](https://cgbb.org/cn/experts/))
 - [Newsroom](https://cgbb.org/newsroom/): announcements, press coverage, upcoming and past events ([繁中](https://cgbb.org/zh/newsroom/) · [简体](https://cgbb.org/cn/newsroom/))
-- [Publications](https://cgbb.org/#trust-book): *Trust: The Golden Key to Chinese Enterprises' Globalization* (Shenzhen Publishing House, 2026)
+- [Publications](https://cgbb.org/research/#trust-book): *Trust: The Golden Key to Chinese Enterprises' Globalization* (Shenzhen Publishing House, 2026)
 - [FAQ](https://cgbb.org/faq/): all questions in one place ([繁中](https://cgbb.org/zh/faq/))
 - [Privacy policy](https://cgbb.org/privacy/)
 
