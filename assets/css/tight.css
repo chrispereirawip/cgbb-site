@@ -289,3 +289,17 @@ h1.label{margin:0 0 6px;line-height:1.4}
 .xprev img{padding:3px;border:1px solid var(--hair);background:#fff}
 @media(min-width:1100px){.hero.v2 h1{font-size:50px!important;letter-spacing:-.01em}}
 .section.people.lead2{padding-bottom:6px!important}
+
+/* Get listed: "What an AI assistant reads about you" as an in-place dropdown (moved from the home page, Chris 2 Jan 2027) */
+.air{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:4px}
+.air figure{margin:0}.air pre{margin:0;background:#1B2024;color:#E8E4DC;padding:18px 20px;font:12.5px/1.6 ui-monospace,Menlo,monospace;overflow:auto;border-radius:2px}
+.air figcaption{font-size:13px;color:#6B625B;margin-top:8px}
+.air .more{display:inline-block;font-size:15px}
+.air-h{font-size:18px;font-weight:500;margin:22px 0 8px}
+.air-t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.air-t th{text-align:left;font-weight:500;font-size:13px;color:#6B625B;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+.air-t td{padding:11px 14px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.air-t tr.us td{background:var(--fill);padding-left:10px}
+@media(max-width:760px){.air{grid-template-columns:1fr;gap:16px}.air-t thead{display:none}.air-t,.air-t tbody,.air-t tr,.air-t td{display:block}.air-t tr{padding:10px 0;border-bottom:1px solid var(--hair)}.air-t td{border:0;padding:2px 0}.air-t td:first-child{font-weight:500}.air-t td[data-l]:before{content:attr(data-l) ": ";color:#6B625B;font-size:13px}.air-t tr.us{background:var(--fill);padding:10px}.air-t tr.us td{background:none;padding-left:0}}
+.air>*{min-width:0}.air pre{max-width:100%}
+@media(max-width:760px){.air{display:block}.air figure{margin-top:14px}.air pre{white-space:pre-wrap;word-break:break-word;font-size:12px;padding:14px}}
