@@ -307,3 +307,11 @@ h1.label{margin:0 0 6px;line-height:1.4}
 /* Line-diagram artwork replaces the paper-craft images (Chris, 2 Jan 2027) */
 .hv-art{object-position:50% 50%;border-bottom:1px solid var(--hair);background:#FAF8F5}
 .why-img{background:#FAF8F5}
+
+/* Hero balance (Chris, 2 Jan 2027): the four facts sit at the foot of the left column, level with the bottom of the registry card, instead of in a separate strip */
+.hfx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}
+.hfx b{display:block;color:#A40706;font-size:22px;font-weight:600;line-height:1.2}
+.hfx span{display:block;font-size:13px;line-height:1.4;color:#6B625B;margin-top:3px}
+@media(min-width:861px){.hero.v2 .hx{align-items:stretch!important}.hero.v2 .hx>div:first-child{display:flex;flex-direction:column}.hero.v2 .hfx{margin-top:auto}.hero.v2 .hs-alt{margin-bottom:24px!important}.hero.v2{padding-bottom:34px!important}}
+@media(max-width:860px){.hfx{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:6px}.hfx b{font-size:19px}}
+@media(min-width:861px){.hero.v2 .hx>.hv{align-self:stretch!important;display:flex;flex-direction:column}.hero.v2 .hv>*{flex:none}.hero.v2 .hv .hv-art{height:186px}.hero.v2 .hv:has(.hv-art) .hv-live{top:204px}.hero.v2 .hv .hv-more{margin-top:auto}}

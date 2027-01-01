@@ -1,3 +1,4 @@
 /* Old homepage anchors now live on other pages (home simplified 2 Jan 2027, Chris): send old links to the right place. */
 (function(){var m={'#publications':'research/','#research-standard':'research/','#baseline':'research/#baseline','#whitepaper':'research/#whitepaper','#trust-book':'research/#trust-book','#ai':'apply/#ai-reads','#plans':'apply/','#news-events':'newsroom/'},p=location.pathname;if(/^\/(zh\/|cn\/)?$/.test(p)&&m[location.hash])location.replace(p+m[location.hash]);})();
-(function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',f,{passive:true});f()})();
+/* The header shrinks once you scroll. It switches on at 60px and off only near the top: with one threshold, the shrink itself moved the page back across it and the logo flickered (Chris, 2 Jan 2027). */
+(function(){var h=document.querySelector('header');if(!h)return;var on=false;function f(){var y=window.scrollY;if(!on&&y>60){on=true;h.classList.add('scrolled')}else if(on&&y<6){on=false;h.classList.remove('scrolled')}}addEventListener('scroll',f,{passive:true});f()})();
