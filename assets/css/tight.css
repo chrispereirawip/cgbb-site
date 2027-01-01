@@ -272,3 +272,7 @@ pre{background:#1B2024!important;border:1px solid #333B42}
 .why-top .lead3{margin-top:0!important}
 .why-img{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:2px}
 @media (max-width:860px){.why-top{display:block}.why-img{display:none}}
+/* Hero illustration inside the registry card (Chris, 1 Jan 2027: Gemini artwork in the top section). Hidden on phones to keep them simple. */
+.hv-art{display:block;width:calc(100% + 44px);max-width:none;height:132px;object-fit:cover;object-position:50% 62%;margin:-20px -22px 16px}
+.hv:has(.hv-art) .hv-live{top:150px}
+@media (max-width:860px){.hv-art{display:none}.hv:has(.hv-art) .hv-live{top:auto}}
