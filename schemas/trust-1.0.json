@@ -55,6 +55,13 @@
     "organisation": {
       "type": "string"
     },
+    "holder_type": {
+      "type": "string",
+      "enum": [
+        "individual"
+      ],
+      "description": "Present only when the credential is held by an individual member for their own website. \"organisation\" then carries the person's name."
+    },
     "domain": {
       "type": "string"
     },

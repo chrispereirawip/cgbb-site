@@ -315,3 +315,34 @@ h1.label{margin:0 0 6px;line-height:1.4}
 @media(min-width:861px){.hero.v2 .hx{align-items:stretch!important}.hero.v2 .hx>div:first-child{display:flex;flex-direction:column}.hero.v2 .hfx{margin-top:auto}.hero.v2 .hs-alt{margin-bottom:24px!important}.hero.v2{padding-bottom:34px!important}}
 @media(max-width:860px){.hfx{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:6px}.hfx b{font-size:19px}}
 @media(min-width:861px){.hero.v2 .hx>.hv{align-self:stretch!important;display:flex;flex-direction:column}.hero.v2 .hv>*{flex:none}.hero.v2 .hv .hv-art{height:186px}.hero.v2 .hv:has(.hv-art) .hv-live{top:204px}.hero.v2 .hv .hv-more{margin-top:auto}}
+
+/* Home sign-up: "A company / Myself" switch (Chris, 2 Jan 2027: people can be listed in their own name) */
+.hs .hw{flex:1 1 100%;display:inline-flex;gap:0;margin-bottom:2px}
+.hs .hw label{flex:0 0 auto;display:block;position:relative;cursor:pointer;font-size:15px;color:var(--ink2)}
+.hs .hw input{position:absolute;opacity:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important}
+.hs .hw span{display:block;padding:9px 18px;border:1px solid var(--line);background:#fff;line-height:1.2}
+.hs .hw label+label span{border-left:0}
+.hs .hw label.on span{background:#A40706;border-color:#A40706;color:#fff;font-weight:600}
+.hs .hw input:focus-visible+span{outline:2px solid #A40706;outline-offset:2px}
+@media(max-width:860px){.hs .hw{display:flex}.hs .hw label{flex:1 1 50%!important;text-align:center}.hs .hw span{padding:12px 8px}}
+
+/* Member account, individuals: "Your public listing" card (person-account.js; Chris, 2 Jan 2027) */
+.ac-first .pcard{grid-column:1/-1}.pcard[hidden]{display:none!important}
+.pcard .ps{border-top:1px solid var(--hair);padding:14px 0 12px}.pcard h4{font-size:17px;font-weight:500;margin:0 0 6px}.pcard .ps p{margin:0 0 8px;font-size:15px;line-height:1.6}
+.pcard .pok{color:#1d6b3a;font-size:13px;font-weight:600;margin-left:8px}.pcard .ph{font-weight:500;margin-top:12px!important}.pcard .pnote{background:var(--fill);border-left:3px solid #A40706;padding:8px 12px;font-size:14px}
+.pcard .prow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 4px}.pcard .prow input{flex:1 1 260px;min-width:0;max-width:420px;height:44px;padding:0 12px;border:1px solid var(--line);font:inherit;font-size:15px;border-radius:2px}
+.pcard .prow .btn{margin:0;align-self:auto}.pcard .pm{font-size:14px;color:#1d6b3a;min-height:1em}
+.pcard .pkv{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;font-size:14px;margin:4px 0}.pcard .pkv span{color:#6B625B}.pcard code{background:#f6f3ee;border:1px solid var(--hair);padding:3px 8px;font:13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all}
+.pcard textarea{width:100%;box-sizing:border-box;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:2px;resize:vertical}
+.pcard .pdir{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}.pcard .pdir input{margin-top:4px;flex:none}
+@media(max-width:600px){.pcard .pkv{grid-template-columns:1fr;gap:2px}.pcard .prow .btn{flex:1 1 100%;text-align:center}.pcard .prow input{max-width:none;flex-basis:100%}}
+.ac-first .fc.pcard{display:block!important}.ac-first .pcard>p.d{margin-bottom:12px}.ac-first .pcard .btn{align-self:auto}
+.pcard .pdir input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;flex:0 0 18px!important;margin:3px 0 0!important;padding:0!important;-webkit-appearance:auto;appearance:auto;accent-color:#A40706}.pcard .pdir span{flex:1 1 0;min-width:0}.pcard .pkv{grid-template-columns:120px minmax(0,1fr)}
+
+/* Member directory: Organisations / People tabs (Chris, 2 Jan 2027) */
+.dir-tabs{display:inline-flex;margin:14px 0 0}.dir-tabs button{font:inherit;font-size:15px;padding:9px 20px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;border-radius:0}
+.dir-tabs button+button{border-left:0}.dir-tabs button[aria-selected=true]{background:#A40706;border-color:#A40706;color:#fff;font-weight:600}
+[data-orgpane][hidden],[data-pplpane][hidden]{display:none!important}[data-pplpane]>p:first-child{margin-top:14px}
+.dir.ppl .pplk{display:block;margin:0 0 3px}.dir.ppl .pplk i{font-style:normal;font-size:12.5px;margin-left:6px}.dir.ppl .pplk i.y{color:#1d6b3a;font-weight:600}.dir.ppl .pplk i.n{color:#6B625B}.dir.ppl td b{font-weight:500}
+.dir.ppl th:not([data-pk]){cursor:default}
+@media(max-width:700px){.dir.ppl th:first-child{width:38%!important}.dir.ppl .dc-country,.dir.ppl th[data-pk=country]{display:none}.dir.ppl .pplk i{display:block;margin-left:0}}

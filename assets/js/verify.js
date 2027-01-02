@@ -1,6 +1,8 @@
 (function(){
 var f=document.querySelector('[data-verify]');if(!f)return;var out=document.querySelector('[data-result]'),zh=f.getAttribute('data-lang')==='zh',inp=f.querySelector('input');
 var API='https://api.cgbb.org';
+// an individual member's own website (2 Jan 2027): the record is about a person, and says so
+var IND=zh?{l:'個人會員',n:'品信會確認：此人是經秘書處審核的品信會個人會員，並控制此網站。這是以其個人名義登記的會員紀錄，並非對其本人、其任職機構或其工作的背景調查、評級或背書。'}:{l:'Individual member',n:'CGBB confirms that this person is an individual CGBB member whose application was reviewed by the Secretariat, and that they control this website. It is a membership record in their own name, not a background check, a rating or an endorsement of the person, their employer or their work.'};function isInd(v){return v&&v.holder_type==='individual'}
 var T=zh?{ok:'✓ 有效的品信會會員紀錄',okVT:'✓ 有效 · CGBB Verified Trusted（信任已核實）',warn:'紀錄有效，但此網站上的檔案並非真實',warnP:'此網站上的 trust.json 曾被修改或複製，請勿依賴；以下登記冊紀錄為準。',inact:'目前無效',none:'沒有品信會紀錄',org:'機構',site:'網站',lvl:'級別',rev:'入會審核',revS:'品信會秘書處',revP:'認可合作夥伴（5R Wire），秘書處可隨時覆核',mem:'會籍',until:'有效期至',pub:'網站上的憑證',pubY:'已發佈（真實）',pubM:'找到檔案，但與紀錄不符',pubN:'尚未發佈',chk:'查詢時間',
 member:'會員（CGBB Member）：已確認會籍、網站網域及聯絡人，不含信任評分',vt:'CGBB Verified Trusted（信任已核實）',full:'查看完整紀錄 →',ms:{active:'有效',inactive:'無效',suspended:'已暫停',expired:'已過期',revoked:'已撤銷'},
 note:'品信會確認：此機構是經秘書處審核的品信會會員，控制此網站，並已核實聯絡人。',noteVT:'品信會確認：此機構是經秘書處審核的品信會會員，控制此網站，並已通過品信會全面信任評審，評審結果見上方的品牌可信度基線評估。',noteNo:'這是會員紀錄，並非對其產品、品質、財務狀況、合規或商業行為的評級或保證，請繼續進行一般的供應商盡職審查。',noteNoVT:'其評分是對企業品牌可信度基線的評級，並非對其產品、品質、財務狀況、合規或商業行為的保證，請繼續進行一般的供應商盡職審查。',
@@ -43,10 +45,10 @@ function run(raw,push){var d=host(raw);if(!d){card('bad',T.bad);return}
    c=card(fake?'warn':'',fake?T.warn:(vt?T.okVT:T.ok));
    if(fromOther(d))para(c,T.ref(ref,d),'vf-ref');
    if(fake)para(c,T.warnP);
-   rows(c,[[T.site,v.domain],[T.org,v.organisation],[T.lvl,vt?T.vt+(v.trust_score!=null?' · '+v.trust_score+'%':''):T.member],[T.rev,v.reviewed_by==='accredited_partner'?T.revP:T.revS],[T.mem,(T.ms[v.membership_status]||v.membership_status||'')+(v.membership_number?' · '+v.membership_number:'')],[T.until,v.valid_until],[T.pub,p?(p.found?(p.genuine&&p.matches_domain?T.pubY:T.pubM):T.pubN):''],[T.chk,when(v.checked_at)]]);
+   rows(c,[[T.site,v.domain],[isInd(v)?IND.l:T.org,v.organisation],[T.lvl,vt?T.vt+(v.trust_score!=null?' · '+v.trust_score+'%':''):T.member],[T.rev,v.reviewed_by==='accredited_partner'?T.revP:T.revS],[T.mem,(T.ms[v.membership_status]||v.membership_status||'')+(v.membership_number?' · '+v.membership_number:'')],[T.until,v.valid_until],[T.pub,p?(p.found?(p.genuine&&p.matches_domain?T.pubY:T.pubM):T.pubN):''],[T.chk,when(v.checked_at)]]);
    if(vt&&v.baseline)baseline(c,v.baseline);
-   para(c,vt?T.noteVT+' '+T.noteNoVT:T.note+' '+T.noteNo,'vf-small')}
-  else if(v.status==='inactive'){c=card('warn',T.inact);if(fromOther(d))para(c,T.ref(ref,d),'vf-ref');rows(c,[[T.site,v.domain],[T.org,v.organisation],[T.mem,T.ms[v.membership_status]||v.membership_status],[T.chk,when(v.checked_at)]]);para(c,T.inactP)}
+   para(c,vt?T.noteVT+' '+T.noteNoVT:(isInd(v)?IND.n:T.note+' '+T.noteNo),'vf-small')}
+  else if(v.status==='inactive'){c=card('warn',T.inact);if(fromOther(d))para(c,T.ref(ref,d),'vf-ref');rows(c,[[T.site,v.domain],[isInd(v)?IND.l:T.org,v.organisation],[T.mem,T.ms[v.membership_status]||v.membership_status],[T.chk,when(v.checked_at)]]);para(c,T.inactP)}
   else if(v.status==='invalid_domain'){c=card('bad',T.none);para(c,T.badD)}
   else if(v.status==='not_found'){c=card('bad',T.none);para(c,T.noneP(d));parent(c,d);foot(c,[T.mine,link(f.getAttribute('data-apply'),T.apply)]);foot(c,[T.seen,link(String(f.getAttribute('data-apply')||'/apply/').replace(/apply\/.*$/,'about/')+'?kind=record&subject='+encodeURIComponent(d)+'#concern',T.report)])}
   else throw 0;

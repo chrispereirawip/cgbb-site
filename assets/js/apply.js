@@ -41,8 +41,12 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     // individuals: free membership only (no Advanced), and the newsletter is part of the membership (ticked, can be unticked)
     var pl = form.querySelector('.q-plan'), fr = form.querySelector('[data-plan="free"]'), nl = form.querySelector('[name="Email Updates"]'), nn = form.querySelector('[data-nlind]');
     if (pl) pl.classList.toggle('ind-hide', ind);
-    // public member directory: organisations only (Chris, 22 Dec 2026)
-    var dq = form.querySelector('.q-dir'); if (dq) { dq.classList.toggle('ind-hide', ind); var dc = dq.querySelector('input'); if (dc && ind) dc.checked = false; }
+    // public member directory: organisations, and since 2 Jan 2027 (Chris) people in their own name (the People list).
+    // The wording follows who is applying; the box is unticked again when the applicant switches between the two.
+    var dq = form.querySelector('.q-dir'); if (dq) { var dc = dq.querySelector('input'), ot = dq.querySelector('[data-orgtxt]'), it = dq.querySelector('[data-indtxt]');
+      if (ot) ot.hidden = ind; if (it) it.hidden = !ind; if (dc && dq.dataset.who && dq.dataset.who !== (ind ? 'i' : 'o')) dc.checked = false; dq.dataset.who = ind ? 'i' : 'o'; }
+    // individuals: their own LinkedIn profile and/or personal website (both optional)
+    [].forEach.call(form.querySelectorAll('.ind-only'), function(q){ q.hidden = !ind; if (!ind) { var el = q.querySelector('input'); if (el) { el.value = ''; el.setCustomValidity(''); } q.classList.remove('bad'); } });
     if (ind && fr && !fr.checked) { fr.checked = true; fr.dispatchEvent(new Event('change', {bubbles:true})); }
     if (nn) nn.hidden = !ind;
     [].forEach.call(document.querySelectorAll('[data-orgonly]'), function(x){ x.hidden = ind; });
@@ -70,8 +74,12 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     var er = el.closest('.q') && el.closest('.q').querySelector('[data-urlerr]'); if (er) { if (!er.dataset.t) er.dataset.t = er.textContent; }
     if (el.validationMessage && !er) return; if (er) { if (!ok) { el.setCustomValidity(er.dataset.urlerr); er.textContent = er.dataset.urlerr; } else if (el.validationMessage === er.dataset.urlerr) { el.setCustomValidity(''); er.textContent = er.dataset.t; } } }
   form.addEventListener('blur', function(e){ if (e.target.matches && e.target.matches('[data-url]')) fixUrl(e.target); }, true);
+  // a person's own LinkedIn profile (linkedin.com/in/...), not a company page or another site; empty is fine
+  function fixLk(el){ var v = el.value.trim(), ok = !v || /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\/?#\s]{2,100}\/?([?#].*)?$/i.test(v); el.setCustomValidity(ok ? '' : 'linkedin'); }
+  form.addEventListener('blur', function(e){ if (e.target.matches && e.target.matches('[data-lk]')) fixLk(e.target); }, true);
   function validStep(step){
     step.querySelectorAll('[data-url]').forEach(fixUrl);
+    step.querySelectorAll('[data-lk]').forEach(fixLk);
     var ok = true, first = null;
     step.querySelectorAll('.q').forEach(function(q){
       var bad = false;
@@ -124,7 +132,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
     if (!ACCESS_KEY) { fail.classList.add('on'); return; }
     submit.disabled = true; botFail.classList.remove('on');
     // 1) register the applicant as a member (Turnstile bot check), 2) send the application email to the Secretariat
-    fetch('https://api.cgbb.org/api/members/register', {method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: d['Email'], name: name, org: d['Organization Name'] || d['Current Organization'] || '', category: isOrg() ? 'Organizational' : 'Individual', lang: document.documentElement.lang, app: d, newsletter: !!(d['Email Updates'] && String(d['Email Updates']).length), directory: isOrg() && !!(d['Public Directory'] && String(d['Public Directory']).length), ref: (function(){try{var r=(new URLSearchParams(location.search).get('ref')||'');if(r)sessionStorage.setItem('cgbb_ref',r);return r||sessionStorage.getItem('cgbb_ref')||''}catch(e){return ''}})(), turnstileToken: TS.token(form)})})
+    fetch('https://api.cgbb.org/api/members/register', {method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: d['Email'], name: name, org: d['Organization Name'] || d['Current Organization'] || '', category: isOrg() ? 'Organizational' : 'Individual', lang: document.documentElement.lang, app: d, newsletter: !!(d['Email Updates'] && String(d['Email Updates']).length), directory: !!(d['Public Directory'] && String(d['Public Directory']).length), ref: (function(){try{var r=(new URLSearchParams(location.search).get('ref')||'');if(r)sessionStorage.setItem('cgbb_ref',r);return r||sessionStorage.getItem('cgbb_ref')||''}catch(e){return ''}})(), turnstileToken: TS.token(form)})})
       .then(function(r){ return r.json(); }).catch(function(){ return {}; })
       .then(function(rj){
         TS.reset(form);
@@ -159,7 +167,7 @@ try{var _r=new URLSearchParams(location.search).get('ref');if(_r)sessionStorage.
 })();
 
 // Homepage start box (23 Dec 2026): carry the website and work email into the form, then forget them.
-(function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(w&&v.w)w.value=v.w;if(e&&v.e)e.value=v.e;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!o.checked){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();
+(function(){try{var v=JSON.parse(sessionStorage.getItem('cgbb_start')||'null');if(!v)return;sessionStorage.removeItem('cgbb_start');var f=document.querySelector('form.app');if(!f)return;var w=f.querySelector('[name="Website"]'),e=f.querySelector('[name="Email"]');if(e&&v.e)e.value=v.e;if(v.who==='ind'){/* 'Myself' on the home page (2 Jan 2027): open the form for a person, with their LinkedIn profile or own website */var r=f.querySelector('[data-cat="ind"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}var t=f.querySelector(/linkedin\.com/i.test(v.w||'')?'[name="LinkedIn profile"]':'[name="Personal website"]');if(t&&v.w)t.value=v.w;return}if(w&&v.w)w.value=v.w;if(v.w){var o=f.querySelector('[data-cat="org"]');if(o&&!o.checked){o.checked=true;o.dispatchEvent(new Event('change',{bubbles:true}))}}}catch(x){}})();
 
 // /apply/?as=individual (home page link) opens the form for a person
 (function(){if(!/[?&]as=individual/.test(location.search))return;var r=document.querySelector('form.app [data-cat="ind"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}})();
