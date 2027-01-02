@@ -346,3 +346,45 @@ h1.label{margin:0 0 6px;line-height:1.4}
 .dir.ppl .pplk{display:block;margin:0 0 3px}.dir.ppl .pplk i{font-style:normal;font-size:12.5px;margin-left:6px}.dir.ppl .pplk i.y{color:#1d6b3a;font-weight:600}.dir.ppl .pplk i.n{color:#6B625B}.dir.ppl td b{font-weight:500}
 .dir.ppl th:not([data-pk]){cursor:default}
 @media(max-width:700px){.dir.ppl th:first-child{width:38%!important}.dir.ppl .dc-country,.dir.ppl th[data-pk=country]{display:none}.dir.ppl .pplk i{display:block;margin-left:0}}
+
+/* ---- Controls v3 (Chris, 1 Jan 2027: "still not a fan of the design of the buttons and boxes"; values reviewed with Gemini). One control style sitewide: 3px corners, soft-filled inputs that turn white with an ink border on focus, a quiet segmented switch whose selected side is ink (red is kept for the one main action), hairline cards with a faint lift. ---- */
+:root{--field:#F7F4EF;--ph:#8C847B;--ink0:#141210}
+.btn,input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:3px!important}
+.btn{font-weight:500!important;letter-spacing:.03em!important;transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s!important}
+.btn-red{box-shadow:0 1px 2px rgba(20,18,16,.10)}
+.btn-red:hover{background:#870605!important;border-color:#870605!important;box-shadow:0 2px 6px rgba(20,18,16,.16)}
+.btn-line{background:transparent!important;border:1px solid var(--ink0)!important;color:var(--ink0)!important}
+.btn-line:hover{background:var(--field)!important;border-color:var(--red)!important;color:var(--red)!important}
+main .btn:focus-visible,.hero .btn:focus-visible{outline:none!important;box-shadow:0 0 0 3px #FAF8F5,0 0 0 5px rgba(164,7,6,.5)!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background-color:var(--field)!important;border:1px solid #CFC7BC!important;color:var(--ink0);transition:border-color .16s,background-color .16s,box-shadow .16s}
+input::placeholder,textarea::placeholder{color:var(--ph)!important;opacity:1}
+input:not([type=checkbox]):not([type=radio]):hover,select:hover,textarea:hover{border-color:#B9B0A4!important}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{background-color:#fff!important;border-color:var(--ink0)!important;outline:none!important;box-shadow:0 0 0 3px rgba(164,7,6,.16)!important}
+/* hero form */
+.hero.v2 .hs input,.hero.v2 .hs .btn{height:48px!important;min-height:48px}
+.hero.v2 .hs>label>span{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+html[lang^=zh] .hero.v2 .hs>label>span{letter-spacing:.04em;font-size:13px}
+.hs .hw{display:inline-flex!important;flex:0 0 auto!important;align-self:flex-start;padding:3px;border:1px solid #D8D1C7;border-radius:4px;background:var(--field);margin-bottom:4px}
+.hero.v2 .hs:has(.hw):before{content:"";flex:1 1 100%;order:1;height:0}
+.hs .hw{order:0}.hs .hw~*{order:2}
+.hs .hw span{padding:8px 18px!important;border:0!important;border-radius:2px;background:transparent!important;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--mute);transition:background-color .16s,color .16s}
+.hs .hw label:hover span{color:var(--ink0)}
+.hs .hw label.on span{background:var(--ink0)!important;color:#FAF8F5!important;font-weight:500!important;box-shadow:0 1px 2px rgba(20,18,16,.16)}
+.hs .hw input:focus-visible+span{outline:none!important;box-shadow:0 0 0 2px #FAF8F5,0 0 0 4px rgba(164,7,6,.5)}
+@media(max-width:860px){.hs .hw{display:flex!important;flex:1 1 100%!important;align-self:stretch}.hs .hw span{padding:11px 8px!important}}
+/* registry panel + cards */
+.hero.v2 .hv{border:1px solid #D8D1C7!important;border-top:2px solid var(--red)!important;border-radius:4px;box-shadow:0 8px 24px rgba(20,18,16,.05)!important;overflow:hidden}
+.hero.v2 .hv form .btn{background:transparent!important;color:var(--ink0)!important;border:1px solid var(--ink0)!important;box-shadow:none}
+.hero.v2 .hv form .btn:hover{background:var(--field)!important;color:var(--red)!important;border-color:var(--red)!important}
+.cd,.ixcard,.fc,.plan{border-radius:4px!important}
+.cd,.ixcard{box-shadow:0 6px 20px rgba(20,18,16,.035)}
+.dir-tabs{padding:3px;border:1px solid #D8D1C7;border-radius:4px;background:var(--field)}
+.dir-tabs button{border:0!important;border-radius:2px!important;background:transparent!important;font-size:14px!important;font-weight:500;letter-spacing:.02em;color:var(--mute)!important;padding:8px 18px!important}
+.dir-tabs button[aria-selected=true],.dir-tabs button.on{background:var(--ink0)!important;color:#FAF8F5!important}
+/* small arrow links */
+.hs-alt a,a.more,.hv-more a{text-decoration:none!important;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.hs-alt a:hover,a.more:hover,.hv-more a:hover{color:var(--ink0)!important;border-bottom-color:var(--ink0)}
+.hv form{gap:8px}
+.cat,.pl{border-radius:4px!important}.cat{border-color:#D8D1C7!important;transition:border-color .16s,background-color .16s,box-shadow .16s}.cat:hover{border-color:#B9B0A4!important}
+.cat:has(input:checked){border-color:var(--ink0)!important;box-shadow:0 6px 20px rgba(20,18,16,.06)!important;background:#FDFCFA!important}
+.vf-form{gap:8px!important}.vf-form input{border-right:1px solid #CFC7BC!important}.vf-form input:focus{border-right-color:var(--ink0)!important}.vf-form .btn{border:1px solid var(--red)!important;outline:0}
